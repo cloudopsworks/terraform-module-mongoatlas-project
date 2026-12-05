@@ -1,26 +1,37 @@
+<!--
+##
+# (c) 2021-2026
+#     Cloud Ops Works LLC - https://cloudops.works/
+#     Find us on:
+#       GitHub: https://github.com/cloudopsworks
+#       WebSite: https://cloudops.works
+#     Distributed Under Apache v2.0 License
+#
+-->
+
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.7 |
 | <a name="requirement_mongodbatlas"></a> [mongodbatlas](#requirement\_mongodbatlas) | ~> 2.1 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_mongodbatlas"></a> [mongodbatlas](#provider\_mongodbatlas) | ~> 2.1 |
 
 ## Modules
 
 | Name | Source | Version |
-|------|--------|---------|
-| <a name="module_tags"></a> [tags](#module\_tags) | cloudopsworks/tags/local | 1.0.9 |
+| ---- | ------ | ------- |
+| <a name="module_tags"></a> [tags](#module\_tags) | cloudopsworks/tags/local | 1.0.10 |
 
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [mongodbatlas_alert_configuration.alert](https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/resources/alert_configuration) | resource |
 | [mongodbatlas_backup_compliance_policy.this](https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/resources/backup_compliance_policy) | resource |
 | [mongodbatlas_cloud_provider_access_authorization.this](https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/resources/cloud_provider_access_authorization) | resource |
@@ -36,7 +47,7 @@
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_encryption_provider"></a> [encryption\_provider](#input\_encryption\_provider) | (Optional) Cloud provider for encryption at rest. Values: AWS, GCP, AZURE. Passed separately from encryption\_provider\_config to avoid Terraform dependency cycles. | `string` | `""` | no |
 | <a name="input_encryption_provider_config"></a> [encryption\_provider\_config](#input\_encryption\_provider\_config) | (Optional) Cloud-provider-specific encryption configuration passed from the cloud module. AWS: IAM role ARN + KMS key ARN + region. GCP: KMS key version resource ID. AZURE: subscription ID + resource group + key vault name + key identifier. Auth identifiers (GCP SA email, Azure app/SP/tenant) are sourced from mongodbatlas\_cloud\_provider\_access\_setup outputs. | `any` | `{}` | no |
 | <a name="input_extra_tags"></a> [extra\_tags](#input\_extra\_tags) | Extra tags to add to the resources | `map(string)` | `{}` | no |
@@ -53,7 +64,7 @@
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_all_alert_configurations"></a> [all\_alert\_configurations](#output\_all\_alert\_configurations) | Raw alert configurations fetched from the project (used by cloud-specific modules for provider-specific alert import) |
 | <a name="output_cloud_provider_setup_aws_account_arn"></a> [cloud\_provider\_setup\_aws\_account\_arn](#output\_cloud\_provider\_setup\_aws\_account\_arn) | Atlas AWS account ARN used for the IAM trust relationship (AWS) |
 | <a name="output_cloud_provider_setup_aws_external_id"></a> [cloud\_provider\_setup\_aws\_external\_id](#output\_cloud\_provider\_setup\_aws\_external\_id) | Atlas external ID for the IAM STS AssumeRole condition (AWS) |
