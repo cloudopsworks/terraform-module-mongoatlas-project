@@ -68,6 +68,7 @@ output "encryption_at_rest_id" {
 }
 
 output "all_alert_configurations" {
-  description = "Raw alert configurations fetched from the project (used by cloud-specific modules for provider-specific alert import)"
+  description = "Raw alert configurations fetched from the project (used by cloud-specific modules for provider-specific alert import). Sensitive: notification entries carry API keys, webhook URLs and webhook secrets"
   value       = data.mongodbatlas_alert_configurations.import.results
+  sensitive   = true
 }
