@@ -89,15 +89,6 @@ Generated `inputs.yaml` (replace placeholders and uncomment only the
 options you intend to set):
 
 ```yaml
-##
-# (c) 2021-2026
-#     Cloud Ops Works LLC - https://cloudops.works/
-#     Find us on:
-#       GitHub: https://github.com/cloudopsworks
-#       WebSite: https://cloudops.works
-#     Distributed Under Apache v2.0 License
-#
-
 ## Module inputs
 # This file supplies the unit-specific values used by terragrunt.hcl.
 # Terragrunt injects is_hub, org, spoke_def and extra_tags separately.
@@ -338,15 +329,6 @@ Generated `terragrunt.hcl` for the default dependency choices
 (with the module URL pointing to the chosen release):
 
 ```hcl
-##
-# (c) 2021-2026
-#     Cloud Ops Works LLC - https://cloudops.works/
-#     Find us on:
-#       GitHub: https://github.com/cloudopsworks
-#       WebSite: https://cloudops.works
-#     Distributed Under Apache v2.0 License
-#
-
 locals {
   local_vars  = yamldecode(file("./inputs.yaml"))
   spoke_vars  = yamldecode(file(find_in_parent_folders("spoke-inputs.yaml")))
