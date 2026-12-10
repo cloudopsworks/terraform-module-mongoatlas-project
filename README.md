@@ -89,15 +89,6 @@ Generated `inputs.yaml` (replace placeholders and uncomment only the
 options you intend to set):
 
 ```yaml
-##
-# (c) 2021-2026
-#     Cloud Ops Works LLC - https://cloudops.works/
-#     Find us on:
-#       GitHub: https://github.com/cloudopsworks
-#       WebSite: https://cloudops.works
-#     Distributed Under Apache v2.0 License
-#
-
 ## Module inputs
 # This file supplies the unit-specific values used by terragrunt.hcl.
 # Terragrunt injects is_hub, org, spoke_def and extra_tags separately.
@@ -338,15 +329,6 @@ Generated `terragrunt.hcl` for the default dependency choices
 (with the module URL pointing to the chosen release):
 
 ```hcl
-##
-# (c) 2021-2026
-#     Cloud Ops Works LLC - https://cloudops.works/
-#     Find us on:
-#       GitHub: https://github.com/cloudopsworks
-#       WebSite: https://cloudops.works
-#     Distributed Under Apache v2.0 License
-#
-
 locals {
   local_vars  = yamldecode(file("./inputs.yaml"))
   spoke_vars  = yamldecode(file(find_in_parent_folders("spoke-inputs.yaml")))
@@ -504,7 +486,7 @@ If configuring customer-managed encryption directly, enable `settings.encryption
 
 | Name | Description |
 | ---- | ----------- |
-| <a name="output_all_alert_configurations"></a> [all\_alert\_configurations](#output\_all\_alert\_configurations) | Raw alert configurations fetched from the project (used by cloud-specific modules for provider-specific alert import) |
+| <a name="output_all_alert_configurations"></a> [all\_alert\_configurations](#output\_all\_alert\_configurations) | Raw alert configurations fetched from the project (used by cloud-specific modules for provider-specific alert import). Sensitive: notification entries carry API keys, webhook URLs and webhook secrets |
 | <a name="output_cloud_provider_setup_aws_account_arn"></a> [cloud\_provider\_setup\_aws\_account\_arn](#output\_cloud\_provider\_setup\_aws\_account\_arn) | Atlas AWS account ARN used for the IAM trust relationship (AWS) |
 | <a name="output_cloud_provider_setup_aws_external_id"></a> [cloud\_provider\_setup\_aws\_external\_id](#output\_cloud\_provider\_setup\_aws\_external\_id) | Atlas external ID for the IAM STS AssumeRole condition (AWS) |
 | <a name="output_cloud_provider_setup_azure_app_id"></a> [cloud\_provider\_setup\_azure\_app\_id](#output\_cloud\_provider\_setup\_azure\_app\_id) | Atlas Azure application ID — used as client\_id in the Key Vault encryption config (AZURE) |
