@@ -28,15 +28,6 @@ generate "provider-mongoatlas" {
   path      = "provider-mongoatlas.g.tf"
   if_exists = "overwrite_terragrunt"
   contents  = <<EOF
-##
-# (c) 2021-2026
-#     Cloud Ops Works LLC - https://cloudops.works/
-#     Find us on:
-#       GitHub: https://github.com/cloudopsworks
-#       WebSite: https://cloudops.works
-#     Distributed Under Apache v2.0 License
-#
-
 provider "mongodbatlas" {
   assume_role {
     role_arn     = "${local.global_vars.mongodb_atlas.secrets.sts_role_arn}"
